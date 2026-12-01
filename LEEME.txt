@@ -1,0 +1,49 @@
+# VallePlay
+
+Proyecto académico de catálogo de películas, series y animación conectado a The Movie Database (TMDB).
+
+## Estructura
+
+- `index.html`: estructura semántica y vistas de la página.
+- `css/estilos.css`: estilos propios con metodología BEM y diseño responsive.
+- `js/app.js`: conexión con TMDB, navegación, buscador, filtros, tarjetas, detalles y login demostrativo.
+
+## Configurar la API Key v3
+
+1. Abre `js/app.js`.
+2. Busca esta línea:
+
+   `const API_KEY = "PEGA_AQUI_TU_API_KEY_V3";`
+
+3. Sustituye el texto entre comillas por tu **Clave de la API (v3 auth)** de TMDB.
+4. No pegues el token de acceso de lectura en ese espacio: este proyecto utiliza la API Key v3.
+
+La clave se dejó como marcador por seguridad. No publiques una copia con tu clave real en GitHub ni compartas capturas donde se vea.
+
+## Ejecutar
+
+1. Descomprime la carpeta `VallePlay`.
+2. Abre la carpeta en Visual Studio Code.
+3. Ejecuta `index.html` con Live Server (recomendado).
+4. Comprueba que el navegador tenga conexión a internet, porque Bootstrap, las fuentes y TMDB se cargan desde servicios externos.
+
+También puedes abrir `index.html` directamente, aunque Live Server suele ofrecer una experiencia de desarrollo más consistente.
+
+## Funcionalidades
+
+- Portada con fondo dinámico de películas en cartelera.
+- Estrenos, películas populares y series populares.
+- Catálogos con filtros y paginación.
+- Animación: películas y series.
+- Géneros temáticos que combinan resultados de películas y series.
+- Buscador TMDB multi.
+- Modal de detalles con sinopsis, puntuación, fecha y géneros.
+- Login demostrativo con `localStorage`.
+
+## Nota sobre el login y la API
+
+El login es solamente demostrativo: no autentica usuarios en un servidor ni almacena contraseñas. Para un sistema real se necesita backend y almacenamiento seguro.
+
+La API Key v3 incluida en JavaScript puede ser vista por cualquier visitante del sitio. Para publicar el proyecto en internet, conviene realizar las solicitudes a TMDB desde un backend y proteger las credenciales.
+
+Este producto utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.
