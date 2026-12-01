@@ -1,102 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VallePlay: descubre películas, series y animación.">
+  <title>VallePlay | Cine y series</title>
 
-    <title>VallePlay</title>
-
-    <link rel="stylesheet" href="styles.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap: estructura responsive y componentes -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body>
+  <header class="encabezado">
+    <nav class="navbar navbar-expand-lg encabezado__barra">
+      <div class="container-fluid encabezado__contenedor">
+        <a class="navbar-brand marca" href="#inicio" data-vista="inicio" aria-label="VallePlay, inicio">
+          <span class="marca__simbolo"><i class="bi bi-play-fill"></i></span>
+          <span class="marca__texto">Valle<span class="marca__acento">Play</span></span>
+        </a>
 
-    <header class="header">
+        <button class="navbar-toggler encabezado__boton-menu" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navegacionPrincipal" aria-controls="navegacionPrincipal"
+          aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <nav class="header__nav" aria-label="Navegación principal">
+        <div class="collapse navbar-collapse" id="navegacionPrincipal">
+          <ul class="navbar-nav mx-lg-auto encabezado__enlaces">
+            <li class="nav-item"><a class="nav-link encabezado__enlace encabezado__enlace--activo" href="#inicio" data-vista="inicio">Home</a></li>
+            <li class="nav-item"><a class="nav-link encabezado__enlace" href="#peliculas" data-vista="peliculas">Películas</a></li>
+            <li class="nav-item"><a class="nav-link encabezado__enlace" href="#series" data-vista="series">Series</a></li>
+            <li class="nav-item"><a class="nav-link encabezado__enlace" href="#animadas" data-vista="animadas">Animadas</a></li>
+            <li class="nav-item"><a class="nav-link encabezado__enlace" href="#generos" data-vista="generos">Géneros</a></li>
+          </ul>
 
-            <a href="#inicio" class="header__logo">
-
-                <span class="header__logo-icon">V</span>
-
-                <span class="header__logo-name">
-                    valle<span class="header__logo-accent">play</span>
-                </span>
-
-            </a>
-
-            <ul class="header__menu">
-
-                <li class="header__item">
-                    <a href="#inicio" class="header__link header__link--active">
-                        Inicio
-                    </a>
-                </li>
-
-                <li class="header__item">
-                    <a href="#peliculas" class="header__link">
-                        Películas
-                    </a>
-                </li>
-
-                <li class="header__item">
-                    <a href="#series" class="header__link">
-                        Series
-                    </a>
-                </li>
-
-                <li class="header__item">
-                    <a href="#animadas" class="header__link">
-                        Animadas
-                    </a>
-                </li>
-
-            </ul>
-
-            <form class="header__search" role="search">
-
-                <input
-                    type="search"
-                    class="header__search-input"
-                    placeholder="Buscar películas, series..."
-                    aria-label="Buscar películas y series"
-                >
-
-                <button
-                    type="submit"
-                    class="header__search-button"
-                    aria-label="Buscar"
-                >
-
-                    <svg
-                        class="header__search-icon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <path d="m16 16 4 4"></path>
-
-                    </svg>
-
-                </button>
-
+          <div class="encabezado__acciones">
+            <form class="busqueda" id="formularioBusqueda" role="search">
+              <label class="visually-hidden" for="campoBusqueda">Buscar películas o series</label>
+              <i class="bi bi-search busqueda__icono"></i>
+              <input class="busqueda__campo" id="campoBusqueda" type="search" placeholder="Buscar títulos..." autocomplete="off">
+              <button class="busqueda__limpiar" id="limpiarBusqueda" type="button" aria-label="Limpiar búsqueda">
+                <i class="bi bi-x-lg"></i>
+              </button>
             </form>
+            <a class="boton-login" href="#login" data-vista="login"><i class="bi bi-person-circle"></i><span>Ingresar</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-            <a href="#login" class="header__login">
-                Ingresar
-            </a>
+  <main>
+    <!-- INICIO -->
+    <section class="vista vista--activa" id="vista-inicio" data-seccion="inicio">
+      <section class="portada" id="portada" aria-label="Película destacada">
+        <div class="portada__fondo" id="portadaFondo"></div>
+        <div class="portada__sombra"></div>
+        <div class="container portada__contenido">
+          <span class="portada__etiqueta"><i class="bi bi-stars"></i> TU PRÓXIMA HISTORIA COMIENZA AQUÍ</span>
+          <p class="portada__pre-titulo" id="portadaPreTitulo">ESTRENOS Y GRANDES HISTORIAS</p>
+          <h1 class="portada__titulo" id="portadaTitulo">El cine que<br>te mueve.</h1>
+          <p class="portada__descripcion" id="portadaDescripcion">Explora historias extraordinarias, descubre nuevos mundos y encuentra tu próxima película favorita.</p>
+          <div class="portada__datos" id="portadaDatos">
+            <span><i class="bi bi-camera-reels"></i> Cine y series</span>
+            <span><i class="bi bi-translate"></i> Contenido en español</span>
+          </div>
+          <div class="portada__acciones">
+            <button class="btn btn-valle" id="botonVerDestacado" type="button"><i class="bi bi-play-fill"></i> Ver detalles</button>
+            <button class="btn btn-contorno" id="botonExplorar" type="button"><i class="bi bi-grid"></i> Explorar catálogo</button>
+          </div>
+          <p class="portada__estado" id="estadoPortada"><span class="portada__punto"></span> Descubriendo estrenos...</p>
+        </div>
+        <div class="portada__indicador"><span>01</span><span class="portada__indicador-linea"></span><span>VALLEPLAY</span></div>
+      </section>
 
-        </nav>
+      <div class="container contenido">
+        <section class="bloque" aria-labelledby="tituloEstrenos">
+          <div class="bloque__cabecera">
+            <div><p class="bloque__sobre-titulo">LO QUE LLEGA A LA PANTALLA</p><h2 class="bloque__titulo" id="tituloEstrenos">En estreno</h2></div>
+            <button class="enlace-mas" type="button" data-ir="peliculas">Ver catálogo <i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="catalogo" id="contenedorEstrenos" aria-live="polite"></div>
+        </section>
 
-    </header>
+        <section class="bloque">
+          <div class="bloque__cabecera">
+            <div><p class="bloque__sobre-titulo">SELECCIÓN VALLEPLAY</p><h2 class="bloque__titulo">Películas populares</h2></div>
+            <button class="enlace-mas" type="button" data-ir="peliculas">Ver todas <i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="catalogo" id="contenedorPopulares" aria-live="polite"></div>
+        </section>
 
+        <section class="franja-generos">
+          <div class="franja-generos__texto"><p class="bloque__sobre-titulo">ENCUENTRA TU ESTILO</p><h2>Una historia para cada momento.</h2><p>Combina tus géneros favoritos y descubre películas y series que van contigo.</p></div>
+          <button class="btn btn-valle" type="button" data-ir="generos">Explorar géneros <i class="bi bi-arrow-up-right"></i></button>
+        </section>
+
+        <section class="bloque">
+          <div class="bloque__cabecera">
+            <div><p class="bloque__sobre-titulo">PARA MARATONEAR</p><h2 class="bloque__titulo">Series destacadas</h2></div>
+            <button class="enlace-mas" type="button" data-ir="series">Ver series <i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="catalogo" id="contenedorSeriesInicio" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CATÁLOGOS -->
+    <section class="vista" id="vista-peliculas" data-seccion="peliculas">
+      <div class="pagina-cabecera"><div class="container"><p class="bloque__sobre-titulo">EL SÉPTIMO ARTE</p><h1 class="pagina-cabecera__titulo">Películas</h1><p class="pagina-cabecera__descripcion">Grandes historias, estrenos y películas que merecen estar en tu lista.</p></div></div>
+      <div class="container contenido"><div class="filtros"><span class="filtros__texto">Explora el catálogo</span><button class="filtro-chip filtro-chip--activo" data-filtro-pelicula="popular">Populares</button><button class="filtro-chip" data-filtro-pelicula="now_playing">En cartelera</button><button class="filtro-chip" data-filtro-pelicula="top_rated">Mejor valoradas</button><button class="filtro-chip" data-filtro-pelicula="upcoming">Próximamente</button></div><div class="catalogo catalogo--amplio" id="contenedorPeliculas" aria-live="polite"></div><div class="paginacion" id="paginacionPeliculas"></div></div>
+    </section>
+
+    <section class="vista" id="vista-series" data-seccion="series">
+      <div class="pagina-cabecera pagina-cabecera--series"><div class="container"><p class="bloque__sobre-titulo">HISTORIAS QUE CONTINÚAN</p><h1 class="pagina-cabecera__titulo">Series</h1><p class="pagina-cabecera__descripcion">Encuentra tu próxima obsesión episodio tras episodio.</p></div></div>
+      <div class="container contenido"><div class="filtros"><span class="filtros__texto">Explora las series</span><button class="filtro-chip filtro-chip--activo" data-filtro-serie="popular">Populares</button><button class="filtro-chip" data-filtro-serie="top_rated">Mejor valoradas</button><button class="filtro-chip" data-filtro-serie="on_the_air">En emisión</button><button class="filtro-chip" data-filtro-serie="airing_today">Hoy</button></div><div class="catalogo catalogo--amplio" id="contenedorSeries" aria-live="polite"></div><div class="paginacion" id="paginacionSeries"></div></div>
+    </section>
+
+    <section class="vista" id="vista-animadas" data-seccion="animadas">
+      <div class="pagina-cabecera pagina-cabecera--animadas"><div class="container"><p class="bloque__sobre-titulo">IMAGINACIÓN SIN LÍMITES</p><h1 class="pagina-cabecera__titulo">Animadas</h1><p class="pagina-cabecera__descripcion">Aventuras para disfrutar a cualquier edad: películas y series de animación.</p></div></div>
+      <div class="container contenido"><div class="filtros"><span class="filtros__texto">Elige tu aventura</span><button class="filtro-chip filtro-chip--activo" data-filtro-animacion="todo">Todo</button><button class="filtro-chip" data-filtro-animacion="peliculas">Películas</button><button class="filtro-chip" data-filtro-animacion="series">Series</button></div><div class="catalogo catalogo--amplio" id="contenedorAnimadas" aria-live="polite"></div><div class="paginacion" id="paginacionAnimadas"></div></div>
+    </section>
+
+    <!-- GÉNEROS: mezcla películas y series por temática -->
+    <section class="vista" id="vista-generos" data-seccion="generos">
+      <div class="pagina-cabecera pagina-cabecera--generos"><div class="container"><p class="bloque__sobre-titulo">TU ESTADO DE ÁNIMO ELIGE</p><h1 class="pagina-cabecera__titulo">Géneros</h1><p class="pagina-cabecera__descripcion">Un mismo tema, diferentes historias. Explora películas y series en una sola selección.</p></div></div>
+      <div class="container contenido">
+        <div class="generos__lista" id="listaGeneros" aria-label="Seleccionar género">
+          <button class="genero-chip genero-chip--activo" data-genero="28"><i class="bi bi-lightning-charge"></i> Acción</button>
+          <button class="genero-chip" data-genero="12"><i class="bi bi-compass"></i> Aventura</button>
+          <button class="genero-chip" data-genero="35"><i class="bi bi-emoji-laughing"></i> Comedia</button>
+          <button class="genero-chip" data-genero="18"><i class="bi bi-heart"></i> Drama</button>
+          <button class="genero-chip" data-genero="14"><i class="bi bi-magic"></i> Fantasía</button>
+          <button class="genero-chip" data-genero="27"><i class="bi bi-moon-stars"></i> Terror</button>
+          <button class="genero-chip" data-genero="878"><i class="bi bi-rocket-takeoff"></i> Ciencia ficción</button>
+          <button class="genero-chip" data-genero="10749"><i class="bi bi-hearts"></i> Romance</button>
+          <button class="genero-chip" data-genero="16"><i class="bi bi-palette"></i> Animación</button>
+          <button class="genero-chip" data-genero="99"><i class="bi bi-camera-video"></i> Documental</button>
+        </div>
+        <div class="bloque__cabecera bloque__cabecera--generos"><div><p class="bloque__sobre-titulo">PELÍCULAS + SERIES</p><h2 class="bloque__titulo" id="tituloGenero">Acción para ti</h2></div></div>
+        <div class="catalogo catalogo--amplio" id="contenedorGeneros" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- BUSCADOR -->
+    <section class="vista" id="vista-busqueda" data-seccion="busqueda">
+      <div class="pagina-cabecera pagina-cabecera--busqueda"><div class="container"><p class="bloque__sobre-titulo">ENCUENTRA TU PRÓXIMA HISTORIA</p><h1 class="pagina-cabecera__titulo">Resultados de búsqueda</h1><p class="pagina-cabecera__descripcion" id="textoBusqueda">Escribe un título en el buscador.</p></div></div>
+      <div class="container contenido"><div class="catalogo catalogo--amplio" id="contenedorBusqueda" aria-live="polite"></div></div>
+    </section>
+
+    <!-- LOGIN -->
+    <section class="vista" id="vista-login" data-seccion="login">
+      <div class="login">
+        <div class="login__panel">
+          <a class="marca marca--login" href="#inicio" data-vista="inicio"><span class="marca__simbolo"><i class="bi bi-play-fill"></i></span><span class="marca__texto">Valle<span class="marca__acento">Play</span></span></a>
+          <p class="bloque__sobre-titulo">TU UNIVERSO DE ENTRETENIMIENTO</p>
+          <h1 class="login__titulo">Bienvenido de nuevo.</h1>
+          <p class="login__descripcion">Ingresa para continuar explorando tus historias favoritas.</p>
+          <form class="login__formulario" id="formularioLogin">
+            <div class="mb-3"><label class="form-label" for="correoLogin">Correo electrónico</label><input class="form-control login__campo" id="correoLogin" type="email" placeholder="nombre@correo.com" required></div>
+            <div class="mb-3"><label class="form-label" for="claveLogin">Contraseña</label><input class="form-control login__campo" id="claveLogin" type="password" placeholder="Ingresa tu contraseña" minlength="4" required></div>
+            <button class="btn btn-valle w-100" type="submit">Ingresar <i class="bi bi-arrow-right"></i></button>
+            <p class="login__aviso">Acceso demostrativo para el proyecto académico. No se almacenan contraseñas ni existe conexión con un servidor de usuarios.</p>
+            <div class="login__mensaje" id="mensajeLogin" role="status"></div>
+          </form>
+          <button class="login__volver" type="button" data-ir="inicio"><i class="bi bi-arrow-left"></i> Volver al inicio</button>
+        </div>
+        <div class="login__imagen" aria-label="Fondo cinematográfico"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="container pie__contenido">
+      <a class="marca marca--pie" href="#inicio" data-vista="inicio"><span class="marca__simbolo"><i class="bi bi-play-fill"></i></span><span class="marca__texto">Valle<span class="marca__acento">Play</span></span></a>
+      <p class="pie__texto">Historias que conectan. Experiencias que permanecen.</p>
+      <p class="pie__credito">Este producto utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.</p>
+      <p class="pie__copyright">© <span id="anioActual"></span> VallePlay · Proyecto académico</p>
+    </div>
+  </footer>
+
+  <!-- Modal de detalles -->
+  <div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="modalDetalleTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <article class="modal-content detalle">
+        <div class="detalle__cabecera" id="detalleFondo">
+          <button class="detalle__cerrar" type="button" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="modal-body detalle__cuerpo">
+          <div class="detalle__poster" id="detallePoster"></div>
+          <div class="detalle__informacion">
+            <p class="bloque__sobre-titulo" id="detalleTipo">VALLEPLAY</p>
+            <h2 class="detalle__titulo" id="modalDetalleTitulo">Título</h2>
+            <div class="detalle__meta" id="detalleMeta"></div>
+            <p class="detalle__sinopsis" id="detalleSinopsis"></p>
+            <div class="detalle__generos" id="detalleGeneros"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="notificacion" id="notificacion" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
 </body>
-
 </html>
